@@ -1,4 +1,4 @@
-function calculateResult() {
+function analyzeResult() {
 
     let studentName = document.getElementById("studentName").value;
     let marksInput = document.getElementById("marks").value;
@@ -8,7 +8,7 @@ function calculateResult() {
         return;
     }
 
-    // Convert input string to array
+    // Convert marks to array
     let marks = marksInput.split(",").map(Number);
 
     // Calculate total & average
@@ -20,15 +20,19 @@ function calculateResult() {
     let average = total / marks.length;
 
     // Grade logic
-    let grade;
+    let grade, gradeClass;
     if (average >= 80) {
         grade = "Excellent";
+        gradeClass = "highlight";
     } else if (average >= 60) {
         grade = "Good";
+        gradeClass = "info";
     } else if (average >= 40) {
         grade = "Pass";
+        gradeClass = "warning";
     } else {
         grade = "Fail";
+        gradeClass = "fail";
     }
 
     // Highest mark function
@@ -44,23 +48,46 @@ function calculateResult() {
 
     let highestMark = findHighestMark(marks);
 
-    // Count vowels
+    // Count vowels in name
     let vowels = "aeiouAEIOU";
     let vowelCount = 0;
 
-    for (let i = 0; i < studentName.length; i++) {
-        if (vowels.includes(studentName[i])) {
+    for (let ch of studentName) {
+        if (vowels.includes(ch)) {
             vowelCount++;
         }
     }
 
-    // Display result
+    // Output
     document.getElementById("result").innerHTML = `
-        <strong>Student Name:</strong> ${studentName}<br>
-        <strong>Total Marks:</strong> ${total}<br>
-        <strong>Average Marks:</strong> ${average.toFixed(2)}<br>
-        <strong>Highest Mark:</strong> ${highestMark}<br>
-        <strong>Grade Result:</strong> ${grade}<br>
-        <strong>Vowels in Name:</strong> ${vowelCount}
+        <div class="result-item">
+            <div>Student Name</div>
+            <span class="info">${studentName}</span>
+        </div>
+
+        <div class="result-item">
+            <div>Total Marks</div>
+            <span>${total}</span>
+        </div>
+
+        <div class="result-item">
+            <div>Average Marks</div>
+            <span>${average.toFixed(2)}</span>
+        </div>
+
+        <div class="result-item">
+            <div>Highest Mark</div>
+            <span>${highestMark}</span>
+        </div>
+
+        <div class="result-item">
+            <div>Grade Result</div>
+            <span class="${gradeClass}">${grade}</span>
+        </div>
+
+        <div class="result-item">
+            <div>Vowels in Name</div>
+            <span>${vowelCount}</span>
+        </div>
     `;
 }
